@@ -18,7 +18,7 @@ FARPROC d3d11_on_12_create_device_ptr = nullptr;
 
 }  // namespace
 
-// NOLINTBEGIN(readability-identifier-naming, readability-identifier-length)
+// NOLINTBEGIN(readability-identifier-naming, readability-identifier-length, misc-const-correctness)
 
 #ifdef __MINGW32__
 #pragma GCC diagnostic push
@@ -92,7 +92,7 @@ DLL_EXPORT HRESULT D3D11On12CreateDevice(void* pDevice,
 #pragma GCC diagnostic pop
 #endif
 
-// NOLINTEND(readability-identifier-naming, readability-identifier-length)
+// NOLINTEND(readability-identifier-naming, readability-identifier-length, misc-const-correctness)
 
 void init(HMODULE /*this_dll*/) {
     // Suspend all other threads to prevent a giant race condition
@@ -104,7 +104,7 @@ void init(HMODULE /*this_dll*/) {
         return;
     }
 
-    auto system_dx11 = std::filesystem::path{static_cast<wchar_t*>(buf)} / "d3d11.dll";
+    const auto system_dx11 = std::filesystem::path{static_cast<wchar_t*>(buf)} / "d3d11.dll";
     dx11_dll_handle = LoadLibraryA(system_dx11.generic_string().c_str());
     if (dx11_dll_handle == nullptr) {
         std::cerr << "Unable to find system d3d11.dll! We're probably about to crash.\n";

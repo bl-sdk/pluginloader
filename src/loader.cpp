@@ -18,7 +18,7 @@ void load(HMODULE this_dll) {
         buf[0] = '\0';
     }
 
-    auto plugins_dir = std::filesystem::path{buf}.parent_path() / PLUGINS_DIR_NAME;
+    const auto plugins_dir = std::filesystem::path{buf}.parent_path() / PLUGINS_DIR_NAME;
     if (!std::filesystem::exists(plugins_dir)) {
         std::filesystem::create_directories(plugins_dir);
         return;

@@ -80,7 +80,7 @@ void init(HMODULE /*this_dll*/) {
         return;
     }
 
-    auto system_dinput8 = std::filesystem::path{static_cast<wchar_t*>(buf)} / "dinput8.dll";
+    const auto system_dinput8 = std::filesystem::path{static_cast<wchar_t*>(buf)} / "dinput8.dll";
     dinput8_dll_handle = LoadLibraryA(system_dinput8.generic_string().c_str());
     if (dinput8_dll_handle == nullptr) {
         std::cerr << "Unable to find system dinput8.dll! We're probably about to crash.\n";
