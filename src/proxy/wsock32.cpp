@@ -87,7 +87,7 @@ FARPROC get_accept_ex_sockaddrs_ptr = nullptr;
 
 }  // namespace
 
-// NOLINTBEGIN(readability-identifier-naming)
+// NOLINTBEGIN(readability-identifier-naming, readability-identifier-length)
 
 #ifdef __MINGW32__
 #pragma GCC diagnostic push
@@ -98,10 +98,14 @@ FARPROC get_accept_ex_sockaddrs_ptr = nullptr;
 #pragma clang diagnostic ignored "-Wcast-function-type-mismatch"
 #endif
 
-typedef UINT_PTR SOCKET;
+namespace {
+
+using SOCKET = UINT_PTR;
 struct in_addr {
     unsigned long s_addr;
 };
+
+}  // namespace
 
 DLL_EXPORT SOCKET WINAPI accept(SOCKET s, void* addr, int* addrlen) {
     return reinterpret_cast<decltype(&accept)>(accept_ptr)(s, addr, addrlen);
@@ -164,8 +168,8 @@ DLL_EXPORT int WINAPI send(SOCKET s, const char* buf, int len, int flags) {
     return reinterpret_cast<decltype(&send)>(send_ptr)(s, buf, len, flags);
 }
 DLL_EXPORT int WINAPI
-sendto(SOCKET s, const char* buf, int len, int flags, const void* to, int tolen) {
-    return reinterpret_cast<decltype(&sendto)>(send_to_ptr)(s, buf, len, flags, to, tolen);
+sendto(SOCKET s, const char* buf, int len, int flags, const void* to, int to_len) {
+    return reinterpret_cast<decltype(&sendto)>(send_to_ptr)(s, buf, len, flags, to, to_len);
 }
 DLL_EXPORT int WINAPI setsockopt(SOCKET s, int level, int optname, const char* optval, int optlen) {
     return reinterpret_cast<decltype(&setsockopt)>(set_sock_opt_ptr)(s, level, optname, optval,
@@ -295,12 +299,12 @@ DLL_EXPORT void* WINAPI getnetbyname(const char* name) {
     return reinterpret_cast<decltype(&getnetbyname)>(get_net_by_name_ptr)(name);
 }
 DLL_EXPORT int WINAPI
-rcmd(char** ahost, unsigned short inport, char* locuser, char* remuser, char* cmd, int* fd2p) {
-    return reinterpret_cast<decltype(&rcmd)>(rcmd_ptr)(ahost, inport, locuser, remuser, cmd, fd2p);
+rcmd(char** ahost, unsigned short in_port, char* locuser, char* remuser, char* cmd, int* fd2p) {
+    return reinterpret_cast<decltype(&rcmd)>(rcmd_ptr)(ahost, in_port, locuser, remuser, cmd, fd2p);
 }
 DLL_EXPORT int WINAPI
-rexec(char** ahost, int inport, char* user, char* passwd, char* cmd, int* fd2p) {
-    return reinterpret_cast<decltype(&rexec)>(rexec_ptr)(ahost, inport, user, passwd, cmd, fd2p);
+rexec(char** ahost, int in_port, char* user, char* passwd, char* cmd, int* fd2p) {
+    return reinterpret_cast<decltype(&rexec)>(rexec_ptr)(ahost, in_port, user, passwd, cmd, fd2p);
 }
 DLL_EXPORT int WINAPI rresvport(int* port) {
     return reinterpret_cast<decltype(&rresvport)>(rresvport_ptr)(port);
@@ -470,7 +474,7 @@ DLL_EXPORT void WINAPI GetAcceptExSockaddrs(void* lpOutputBuffer,
 #pragma GCC diagnostic pop
 #endif
 
-// NOLINTEND(readability-identifier-naming)
+// NOLINTEND(readability-identifier-naming, readability-identifier-length)
 
 void init(HMODULE /*this_dll*/) {
     // Suspend all other threads to prevent a giant race condition
@@ -482,7 +486,7 @@ void init(HMODULE /*this_dll*/) {
         return;
     }
 
-    auto system_wsock32 = std::filesystem::path{static_cast<wchar_t*>(buf)} / "wsock32.dll";
+    const auto system_wsock32 = std::filesystem::path{static_cast<wchar_t*>(buf)} / "wsock32.dll";
     wsock32_dll_handle = LoadLibraryA(system_wsock32.generic_string().c_str());
     if (wsock32_dll_handle == nullptr) {
         std::cerr << "Unable to find system wsock32.dll! We're probably about to crash.\n";
