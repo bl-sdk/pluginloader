@@ -112,7 +112,7 @@
         "value": "Win32",
         "strategy": "external"
       },
-      "toolchainFile": "common_cmake/clang-x86.cmake"
+      "toolchainFile": "common_cmake/msvc.cmake"
     },
     {
       "name": "_msvc_x64",

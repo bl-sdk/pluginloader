@@ -129,7 +129,7 @@ void init(HMODULE /*this_dll*/) {
         return;
     }
 
-    auto system_dsound = std::filesystem::path{static_cast<wchar_t*>(buf)} / "dsound.dll";
+    const auto system_dsound = std::filesystem::path{static_cast<wchar_t*>(buf)} / "dsound.dll";
     dsound_dll_handle = LoadLibraryA(system_dsound.generic_string().c_str());
     if (dsound_dll_handle == nullptr) {
         std::cerr << "Unable to find system dsound.dll! We're probably about to crash.\n";

@@ -28,7 +28,7 @@ FARPROC xinput_power_off_controller_ptr = nullptr;
 
 }  // namespace
 
-// NOLINTBEGIN(readability-identifier-naming)
+// NOLINTBEGIN(readability-identifier-naming, misc-const-correctness)
 
 #ifdef __MINGW32__
 #pragma GCC diagnostic push
@@ -104,7 +104,7 @@ DLL_EXPORT DWORD XInputPowerOffController(DWORD dwUserIndex) {
 #pragma GCC diagnostic pop
 #endif
 
-// NOLINTEND(readability-identifier-naming)
+// NOLINTEND(readability-identifier-naming, misc-const-correctness)
 
 void init(HMODULE /*this_dll*/) {
     // Suspend all other threads to prevent a giant race condition
@@ -116,7 +116,7 @@ void init(HMODULE /*this_dll*/) {
         return;
     }
 
-    auto system_xinput = std::filesystem::path{static_cast<wchar_t*>(buf)} / "xinput1_3.dll";
+    const auto system_xinput = std::filesystem::path{static_cast<wchar_t*>(buf)} / "xinput1_3.dll";
     xinput_dll_handle = LoadLibraryA(system_xinput.generic_string().c_str());
     if (xinput_dll_handle == nullptr) {
         std::cerr << "Unable to find system xinput1_3.dll! We're probably about to crash.\n";

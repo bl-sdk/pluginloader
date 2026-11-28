@@ -387,7 +387,7 @@ void init(HMODULE /*this_dll*/) {
         return;
     }
 
-    auto system_winmm = std::filesystem::path{static_cast<wchar_t*>(buf)} / "winmm.dll";
+    const auto system_winmm = std::filesystem::path{static_cast<wchar_t*>(buf)} / "winmm.dll";
     winmm_dll_handle = LoadLibraryA(system_winmm.generic_string().c_str());
     if (winmm_dll_handle == nullptr) {
         std::cerr << "Unable to find system winmm.dll! We're probably about to crash.\n";
